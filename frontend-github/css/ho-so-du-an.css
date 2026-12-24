@@ -1,0 +1,540 @@
+/* === HỒ SƠ DỰ ÁN === */
+.hsda-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hsda-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  background: #fff;
+  color: var(--primary-700);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.hsda-back-btn:hover {
+  background: var(--primary-50);
+  border-color: var(--primary-500);
+}
+
+/* PROJECT CARDS OVERVIEW */
+.hsda-project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.hsda-project-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hsda-project-card:hover {
+  border-color: var(--primary-500);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+}
+
+.hsda-project-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hsda-project-card h4 {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+.hsda-project-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.hsda-metric-box {
+  background: #f8fbff;
+  border: 1px solid var(--primary-100);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hsda-metric-box span {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.hsda-metric-box strong {
+  font-size: 18px;
+  color: var(--primary-700);
+  font-variant-numeric: tabular-nums;
+}
+
+.hsda-project-substats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* PROJECT WORKSPACE HERO */
+.hsda-project-hero {
+  background: linear-gradient(125deg, #eff6ff 0%, #ffffff 100%);
+  border: 1px solid var(--primary-100);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hsda-project-hero-info {
+  flex: 1;
+  min-width: 240px;
+}
+
+.hsda-project-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.hsda-project-hero h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.hsda-project-hero p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+/* RELATED KHDT CARDS */
+.hsda-section-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.hsda-section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.hsda-section-title-row h4 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary-700);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hsda-khdt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+}
+
+.hsda-khdt-card {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border-light);
+  background: #f8fbff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hsda-khdt-card:hover {
+  border-color: var(--primary-500);
+  background: var(--primary-50);
+  transform: translateY(-1px);
+}
+
+.hsda-khdt-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.hsda-khdt-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* FILTER BAR */
+.hsda-filter-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hsda-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hsda-date-filter-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  background: #f8fbff;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+}
+
+.hsda-date-filter-group input[type="date"] {
+  height: 32px;
+  padding: 0 8px;
+  font-size: 12.5px;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text-main);
+}
+
+.hsda-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hsda-expiry-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.badge-expiry {
+  font-size: 11px;
+  padding: 2px 8px;
+}
+
+/* CHOICE GROUP NHIỀU LỰA CHỌN */
+.hsda-choice-wrap .choice-btn {
+  flex: 0 1 auto;
+  min-width: auto;
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+/* FILE UPLOAD BOX (TRONG FORM TRÁI & THANH CÔNG CỤ CỘT PHẢI) */
+.hsda-upload-box {
+  border: 1.5px dashed #93c5fd;
+  background: #f8fbff;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hsda-upload-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hsda-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--primary-600);
+  border: none;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.hsda-upload-btn:hover {
+  background: var(--primary-700);
+}
+
+.hsda-file-name {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.hsda-file-name.is-warning {
+  color: var(--danger-600);
+}
+
+/* THANH THAO TÁC FILE SCAN TRỰC TIẾP TRÊN KHUNG PREVIEW PHẢI */
+.hsda-scan-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #f8fbff;
+  border-bottom: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.hsda-scan-toolbar-info {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hsda-scan-toolbar-info.is-warning {
+  color: var(--danger-600);
+}
+
+.hsda-scan-toolbar-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* DROPZONE KHI CHƯA CÓ FILE SCAN */
+.hsda-dropzone {
+  margin: auto;
+  width: calc(100% - 40px);
+  max-width: 400px;
+  padding: 28px 20px;
+  border: 2px dashed #93c5fd;
+  border-radius: 14px;
+  background: #ffffff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.hsda-dropzone.drag-over {
+  border-color: var(--primary-600);
+  background: var(--primary-50);
+}
+
+.hsda-dropzone-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--primary-50);
+  color: var(--primary-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.hsda-dropzone h4 {
+  font-size: 15px;
+  color: var(--text-main);
+}
+
+.hsda-dropzone p {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* DETAIL FULL PAGE SPLIT VIEW (2 CỘT) */
+.hsda-detail-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.hsda-detail-info-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hsda-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 16px;
+}
+
+.hsda-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hsda-info-item.full {
+  grid-column: 1 / -1;
+}
+
+.hsda-info-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.hsda-info-value {
+  font-size: 14px;
+  color: var(--text-main);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.hsda-info-link {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-600);
+  cursor: pointer;
+}
+
+.hsda-info-link:hover {
+  text-decoration: underline;
+}
+
+.hsda-preview-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 620px;
+}
+
+.hsda-preview-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hsda-preview-tab {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid var(--border-light);
+  background: #f8fafc;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hsda-preview-tab.active {
+  background: var(--primary-600);
+  border-color: var(--primary-600);
+  color: #fff;
+}
+
+.hsda-preview-fallback {
+  align-self: center;
+  padding: 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+}
+
+/* KHDT POPUP INFO */
+.hsda-kv-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 16px;
+}
+
+@media (max-width: 1024px) {
+  .hsda-detail-split {
+    grid-template-columns: 1fr;
+  }
+  .hsda-preview-card {
+    min-height: 440px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hsda-info-grid,
+  .hsda-kv-list {
+    grid-template-columns: 1fr;
+  }
+}

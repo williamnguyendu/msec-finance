@@ -1,0 +1,319 @@
+/* === KHUNG DỮ LIỆU, BẢNG TÀI CHÍNH, TABS & PHÂN TRANG === */
+.module-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* THẺ BẢNG DỮ LIỆU */
+.table-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.data-table thead th {
+  padding: 12px 15px;
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--navy-800);
+  background: #f2f6fc;
+  border-bottom: 1.5px solid #d5e2f3;
+  white-space: nowrap;
+}
+
+.data-table tbody td {
+  padding: 13px 15px;
+  border-bottom: 1px solid #edf2f9;
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr.clickable-row {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.data-table tbody tr.clickable-row:hover {
+  background: #f4f8ff;
+}
+
+.money-cell {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--navy-900);
+}
+
+.money-cell-strong {
+  font-weight: 700;
+  color: var(--primary-700);
+}
+
+.table-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+
+.table-state.error {
+  color: var(--danger-600);
+  font-weight: 500;
+}
+
+/* PHÂN TRANG */
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #f8fbff;
+  border-top: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.pagination-info {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pagination-page {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy-900);
+  font-variant-numeric: tabular-nums;
+}
+
+/* TABS BAR */
+.tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1.5px solid var(--border-light);
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 9px;
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--primary-500);
+  color: var(--primary-700);
+  background: var(--primary-50);
+}
+
+.tab-btn.active {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(11, 29, 54, 0.2);
+}
+
+.tab-count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #e8effa;
+  color: var(--navy-800);
+}
+
+.tab-btn.active .tab-count {
+  background: rgba(56, 189, 248, 0.22);
+  color: #bae6fd;
+}
+
+.count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e8f1ff;
+  color: var(--primary-700);
+}
+
+/* Ô SỐ TIỀN NỔI BẬT TRONG FORM */
+.money-highlight-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #eef5ff 0%, #f8fbff 100%);
+  border: 1px solid var(--primary-200);
+}
+
+.cluster-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary-700);
+}
+
+.money-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.money-input-lg {
+  height: 50px !important;
+  padding-right: 58px !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  color: var(--navy-900) !important;
+  font-variant-numeric: tabular-nums;
+  background: #ffffff !important;
+}
+
+.money-suffix {
+  position: absolute;
+  right: 14px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary-700);
+  pointer-events: none;
+}
+
+/* PICKER TRIGGER & LIST */
+.picker-trigger {
+  min-height: 42px;
+  padding: 8px 13px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: #f8fbff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--text-main);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.picker-trigger:hover {
+  border-color: var(--primary-600);
+  background: #ffffff;
+}
+
+.picker-arrow {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-600);
+  background: var(--primary-50);
+  padding: 3px 9px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.picker-list {
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.picker-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: all 0.14s ease;
+}
+
+.picker-item:hover {
+  border-color: var(--primary-500);
+  background: var(--primary-50);
+}
+
+.picker-item.selected {
+  border-color: var(--primary-600);
+  background: #eaf2ff;
+  box-shadow: inset 3px 0 0 var(--primary-600);
+}
+
+.picker-item-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.picker-item-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}

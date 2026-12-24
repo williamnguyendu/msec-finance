@@ -1,0 +1,131 @@
+/* === HỆ THỐNG MODAL / POPUP === */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(7, 20, 38, 0.58);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-backdrop.overlay-top {
+  z-index: 1200;
+  background: rgba(7, 20, 38, 0.45);
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 460px;
+  max-height: 92vh;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 22px 24px;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.modal-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, var(--navy-900) 0%, var(--primary-600) 60%, var(--cyan-500) 100%);
+}
+
+.modal-box.modal-md {
+  max-width: 600px;
+}
+
+.modal-box.modal-lg {
+  max-width: 780px;
+}
+
+.modal-box.modal-xl {
+  max-width: 1180px;
+}
+
+.modal-header {
+  margin-bottom: 16px;
+}
+
+.modal-header-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-header h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy-900);
+  letter-spacing: -0.01em;
+}
+
+.modal-x-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  background: #f8fbff;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.14s ease;
+}
+
+.modal-x-btn:hover {
+  background: var(--danger-50);
+  border-color: #fecaca;
+  color: var(--danger-600);
+}
+
+.modal-body {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.modal-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  line-height: 1.55;
+}
+
+.modal-scroll-body {
+  overflow-y: auto;
+  padding-right: 4px;
+  flex: 1;
+}
+
+.modal-footer {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-footer-between {
+  justify-content: space-between;
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

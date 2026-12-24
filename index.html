@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSEC Finance</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1d36'/%3E%3Cstop offset='55%25' stop-color='%23164ec2'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Crect x='13' y='39' width='8' height='13' rx='2' fill='%2393c5fd'/%3E%3Crect x='26' y='32' width='8' height='20' rx='2' fill='%23ffffff'/%3E%3Crect x='39' y='24' width='8' height='28' rx='2' fill='%2338bdf8'/%3E%3Cpath d='M14 28 L27 19 L35 22 L49 12' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M42 12 H49 V19' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./frontend-github/css/base.css" />
+  <link rel="stylesheet" href="./frontend-github/css/components.css" />
+  <link rel="stylesheet" href="./frontend-github/css/auth.css" />
+  <link rel="stylesheet" href="./frontend-github/css/layout.css" />
+  <link rel="stylesheet" href="./frontend-github/css/modals.css" />
+  <link rel="stylesheet" href="./frontend-github/css/data-views.css" />
+  <link rel="stylesheet" href="./frontend-github/css/dashboard.css" />
+  <link rel="stylesheet" href="./frontend-github/css/nhom-chi-phi.css" />
+  <link rel="stylesheet" href="./frontend-github/css/phe-duyet-chi-phi.css" />
+  <link rel="stylesheet" href="./frontend-github/css/du-an.css" />
+  <link rel="stylesheet" href="./frontend-github/css/ho-so-du-an.css" />
+  <link rel="stylesheet" href="./frontend-github/css/tien-do-thanh-toan.css" />
+  <link rel="stylesheet" href="./frontend-github/css/hoa-don.css" />
+  <link rel="stylesheet" href="./frontend-github/css/tai-khoan-doi-tac.css" />
+  <link rel="stylesheet" href="./frontend-github/css/bang-luong-sao-ke.css" />
+</head>
+<body>
+  <!-- THANH TIẾN ĐỘ TOÀN CỤC (HIỂN THỊ CẢ KHI MỞ MODAL) -->
+  <div id="global-progress-bar" class="top-progress-bar" aria-hidden="true">
+    <div id="global-progress-fill" class="top-progress-fill"></div>
+  </div>
+
+  <!-- MÀN HÌNH TẢI PHIÊN (KHI F5) -->
+  <div id="boot-loader" class="boot-loader hidden">
+    <div class="spinner"></div>
+    <p>Đang xác thực phiên làm việc bảo mật...</p>
+  </div>
+
+  <!-- MÀN HÌNH ĐĂNG NHẬP -->
+  <section id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-badge">FINTECH ACCOUNTING</span>
+          <h1>Cổng Tài chính & Kế toán</h1>
+        </div>
+      </div>
+
+      <p class="login-subtitle">Đăng nhập bằng Email nhân sự được phân quyền Phân hệ Kế toán.</p>
+
+      <div id="login-alert" class="alert alert-error hidden"></div>
+
+      <form id="login-form" autocomplete="off">
+        <div class="form-group">
+          <label for="username">Email đăng nhập</label>
+          <input
+            type="email"
+            id="username"
+            name="email"
+            placeholder="Ví dụ: ten.ban@edushare.vn"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mật khẩu</label>
+          <div class="password-field">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Nhập mật khẩu của bạn"
+              autocomplete="new-password"
+              required
+            />
+            <button type="button" id="toggle-password" class="icon-btn" aria-label="Hiện/ẩn mật khẩu">
+              Hiện
+            </button>
+          </div>
+        </div>
+
+        <div class="login-actions-row">
+          <span class="security-hint">Tự động đăng xuất sau 60 phút không thao tác</span>
+          <button type="button" id="btn-forgot-password" class="link-btn">Quên mật khẩu?</button>
+        </div>
+
+        <button type="submit" id="btn-login-submit" class="btn-primary btn-block">
+          <span>Đăng nhập hệ thống</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MÀN HÌNH CHÍNH (BẢNG ĐIỀU KHIỂN) -->
+  <div id="app-view" class="app-layout hidden">
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo small">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <strong>MSEC Fin</strong>
+          <span>Phân hệ Kế toán</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-route="dashboard" data-title="Bảng điều khiển">
+          <span class="nav-dot"></span>
+          <span>Tổng quan Bảng điều khiển</span>
+        </button>
+
+        <!-- NHÓM CÀI ĐẶT -->
+        <div class="nav-group">
+          <div class="nav-group-label">CÀI ĐẶT</div>
+          <button type="button" class="nav-item" data-route="nam-tai-chinh" data-title="Năm tài chính">
+            <span class="nav-dot"></span>
+            <span>Năm tài chính</span>
+          </button>
+          <button type="button" class="nav-item" data-route="nhom-chi-phi" data-title="Nhóm chi phí">
+            <span class="nav-dot"></span>
+            <span>Nhóm chi phí</span>
+          </button>
+        </div>
+
+        <!-- NHÓM GIẢI NGÂN CHI PHÍ -->
+        <div class="nav-group">
+          <div class="nav-group-label">GIẢI NGÂN CHI PHÍ</div>
+          <button type="button" class="nav-item" data-route="phe-duyet-chi-phi" data-title="Phê duyệt chi phí">
+            <span class="nav-dot"></span>
+            <span>Phê duyệt chi phí</span>
+          </button>
+        </div>
+
+        <!-- NHÓM HOÁ ĐƠN -->
+        <div class="nav-group">
+          <div class="nav-group-label">HOÁ ĐƠN</div>
+          <button type="button" class="nav-item" data-route="hoa-don-ban-ra" data-title="Hoá đơn bán ra">
+            <span class="nav-dot"></span>
+            <span>Hoá đơn bán ra</span>
+          </button>
+          <button type="button" class="nav-item" data-route="hoa-don-mua-vao" data-title="Hoá đơn mua vào">
+            <span class="nav-dot"></span>
+            <span>Hoá đơn mua vào</span>
+          </button>
+        </div>
+
+        <!-- NHÓM BẢNG LƯƠNG - SAO KÊ -->
+        <div class="nav-group">
+          <div class="nav-group-label">BẢNG LƯƠNG - SAO KÊ</div>
+          <button type="button" class="nav-item" data-route="bang-luong" data-title="Bảng lương">
+            <span class="nav-dot"></span>
+            <span>Bảng lương</span>
+          </button>
+          <button type="button" class="nav-item" data-route="sao-ke-ngan-hang" data-title="Sao kê ngân hàng">
+            <span class="nav-dot"></span>
+            <span>Sao kê ngân hàng</span>
+          </button>
+        </div>
+
+        <!-- NHÓM BÁO CÁO TUÂN THỦ -->
+        <div class="nav-group">
+          <div class="nav-group-label">BÁO CÁO TUÂN THỦ</div>
+          <button type="button" class="nav-item" data-route="bc-thue-gtgt" data-title="Thuế Giá trị gia tăng">
+            <span class="nav-dot"></span>
+            <span>Thuế Giá trị gia tăng</span>
+          </button>
+          <button type="button" class="nav-item" data-route="bc-thue-tncn" data-title="Thuế Thu nhập cá nhân">
+            <span class="nav-dot"></span>
+            <span>Thuế Thu nhập cá nhân</span>
+          </button>
+          <button type="button" class="nav-item" data-route="bc-thue-tndn" data-title="Thuế Thu nhập doanh nghiệp">
+            <span class="nav-dot"></span>
+            <span>Thuế Thu nhập doanh nghiệp</span>
+          </button>
+        </div>
+
+        <!-- NHÓM TÀI KHOẢN -->
+        <div class="nav-group">
+          <div class="nav-group-label">TÀI KHOẢN</div>
+          <button type="button" class="nav-item" data-route="tai-khoan-doi-tac" data-title="Tài khoản đối tác">
+            <span class="nav-dot"></span>
+            <span>Tài khoản đối tác</span>
+          </button>
+        </div>
+
+        <!-- NHÓM BÁO CÁO -->
+        <div class="nav-group">
+          <div class="nav-group-label">BÁO CÁO</div>
+          <button type="button" class="nav-item" data-route="bao-cao-chi-phi" data-title="Báo cáo chi phí">
+            <span class="nav-dot"></span>
+            <span>Báo cáo chi phí</span>
+          </button>
+        </div>
+
+        <!-- NHÓM HỒ SƠ THANH TOÁN (Chỉ hiển thị khi PhanHe_DuAn = TRUE) -->
+        <div class="nav-group hidden" id="nav-group-ho-so-thanh-toan">
+          <div class="nav-group-label">HỒ SƠ THANH TOÁN</div>
+          <button type="button" class="nav-item" data-route="du-an" data-title="Dự án">
+            <span class="nav-dot"></span>
+            <span>Dự án</span>
+          </button>
+          <button type="button" class="nav-item" data-route="khach-hang-doi-tac" data-title="Khách hàng - Đối tác">
+            <span class="nav-dot"></span>
+            <span>Khách hàng - Đối tác</span>
+          </button>
+          <button type="button" class="nav-item" data-route="ho-so-du-an" data-title="Hồ sơ dự án">
+            <span class="nav-dot"></span>
+            <span>Hồ sơ dự án</span>
+          </button>
+          <button type="button" class="nav-item" data-route="tien-do-thanh-toan" data-title="Tiến độ thanh toán">
+            <span class="nav-dot"></span>
+            <span>Tiến độ thanh toán</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="idle-indicator">
+          <span>Phiên tự động khoá sau:</span>
+          <strong id="idle-countdown">60:00</strong>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-container">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="btn-toggle-sidebar" class="btn-ghost" aria-label="Thu gọn menu">
+            ☰
+          </button>
+          <div>
+            <h2 id="page-title">Bảng điều khiển</h2>
+            <p id="page-breadcrumb" class="breadcrumb">Hệ thống Kế toán / Tổng quan</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="topbar-sync-status" class="topbar-sync-status hidden" aria-live="polite">
+            <span class="sync-spinner"></span>
+            <span id="topbar-sync-text">Đang tải dữ liệu...</span>
+          </div>
+          <div class="user-chip" id="user-profile-box">
+            <!-- Render qua Utils.escapeHTML -->
+          </div>
+          <button type="button" id="btn-logout" class="btn-outline-danger">Đăng xuất</button>
+        </div>
+
+        <!-- THANH TIẾN ĐỘ GẮN SÁT CẠNH DƯỚI TOPBAR -->
+        <div id="topbar-progress-bar" class="topbar-progress-track" aria-hidden="true">
+          <div id="topbar-progress-fill" class="top-progress-fill"></div>
+        </div>
+      </header>
+
+      <!-- DYNAMIC WORKSPACE -->
+      <main id="workspace-content" class="workspace">
+        <!-- Nội dung từng phân mục sẽ render tại đây -->
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL THÔNG BÁO (Dùng cho Quên mật khẩu & Cảnh báo hệ thống) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modal-title">Thông báo</h3>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="modal-close-btn" class="btn-primary">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROOT CHO CÁC FORM MODAL & XÁC NHẬN ĐỘNG -->
+  <div id="dynamic-modal-root"></div>
+  <div id="picker-modal-root"></div>
+
+  <!-- TOAST THÔNG BÁO NHANH -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="./frontend-github/js/config.js"></script>
+  <script src="./frontend-github/js/utils.js"></script>
+  <script src="./frontend-github/js/progress.js"></script>
+  <script src="./frontend-github/js/api.js"></script>
+  <script src="./frontend-github/js/idle.js"></script>
+  <script src="./frontend-github/js/avatarCropper.js"></script>
+  <script src="./frontend-github/js/namTaiChinh.js"></script>
+  <script src="./frontend-github/js/nhomChiPhi.js"></script>
+  <script src="./frontend-github/js/pheDuyetChiPhi.js"></script>
+  <script src="./frontend-github/js/duAn.js"></script>
+  <script src="./frontend-github/js/khachHangDoiTac.js"></script>
+  <script src="./frontend-github/js/hoSoDuAn.js"></script>
+  <script src="./frontend-github/js/tienDoThanhToanModals.js"></script>
+  <script src="./frontend-github/js/tienDoThanhToan.js"></script>
+  <script src="./frontend-github/js/hoaDonModals.js"></script>
+  <script src="./frontend-github/js/hoaDon.js"></script>
+  <script src="./frontend-github/js/taiKhoanDoiTac.js"></script>
+  <script src="./frontend-github/js/bangLuongSaoKeModals.js"></script>
+  <script src="./frontend-github/js/bangLuongSaoKe.js"></script>
+  <script src="./frontend-github/js/baoCaoTuanThuModals.js"></script>
+  <script src="./frontend-github/js/baoCaoTuanThu.js"></script>
+  <script src="./frontend-github/js/dashboard.js"></script>
+  <script src="./frontend-github/js/app.js"></script>
+</body>
+</html>

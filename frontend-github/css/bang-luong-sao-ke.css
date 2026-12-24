@@ -1,0 +1,121 @@
+/* === BẢNG LƯƠNG - SAO KÊ NGÂN HÀNG === */
+.blsk-tabs-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.blsk-tabs-scroll .tab-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.blsk-month-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--primary-50);
+  border: 1px solid var(--primary-100);
+  color: var(--primary-700);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.blsk-file-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.blsk-file-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.blsk-file-badge.has-file {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+.blsk-file-badge.has-file:hover {
+  background: #d1fae5;
+}
+
+.blsk-file-badge.no-file {
+  background: #f1f5f9;
+  color: var(--text-muted);
+}
+
+/* BỘ CHỌN THÁNG / NĂM TRONG FORM */
+.blsk-my-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.blsk-my-picker select {
+  width: 100%;
+  height: 44px;
+}
+
+/* 2 KHỐI UPLOAD FILE MỀM & FILE SCAN TRONG FORM */
+.blsk-upload-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.blsk-slot-card {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  background: #f8fbff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.15s ease;
+}
+
+.blsk-slot-card.active-slot {
+  border-color: var(--primary-500);
+  background: #eff6ff;
+}
+
+.blsk-slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.blsk-slot-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-700);
+}
+
+.blsk-note-cell {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .blsk-my-picker {
+    grid-template-columns: 1fr;
+  }
+}

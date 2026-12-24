@@ -1,0 +1,244 @@
+/* === TÀI KHOẢN ĐỐI TÁC === */
+.tkdt-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.tkdt-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-600), var(--cyan-500));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid var(--primary-100);
+}
+
+.tkdt-fail-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tkdt-fail-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: var(--text-secondary);
+}
+
+.tkdt-fail-num.has-fail {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.tkdt-fail-num.is-max {
+  background: var(--danger-50);
+  color: var(--danger-600);
+}
+
+/* AVATAR EDITOR TRONG FORM POPUP */
+.tkdt-avatar-editor {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: #f8fbff;
+  border: 1px solid var(--primary-100);
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.tkdt-avatar-preview {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-600), var(--cyan-500));
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.2);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.tkdt-avatar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tkdt-avatar-controls {
+  flex: 1;
+  min-width: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tkdt-avatar-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Ô MẬT KHẨU TỰ SINH + ĐỔI + SAO CHÉP */
+.tkdt-pwd-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tkdt-pwd-row input {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+
+.tkdt-pwd-btn {
+  height: 44px;
+  padding: 0 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  color: var(--primary-700);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.tkdt-pwd-btn:hover {
+  background: var(--primary-50);
+  border-color: var(--primary-500);
+}
+
+/* KHỐI THÔNG TIN ĐĂNG NHẬP & RESET TRONG MODAL SỬA */
+.tkdt-audit-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  margin-top: 4px;
+}
+
+.tkdt-audit-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.tkdt-audit-meta strong {
+  color: var(--text-main);
+}
+
+/* === POPUP CẮT ẢNH ĐẠI DIỆN (1:1 CANVAS CROPPER) === */
+.cropper-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.cropper-stage {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0f172a;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+}
+
+.cropper-stage:active {
+  cursor: grabbing;
+}
+
+.cropper-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cropper-circle-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.48), inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+.cropper-controls {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.cropper-controls input[type="range"] {
+  flex: 1;
+  accent-color: var(--primary-600);
+  cursor: pointer;
+}
+
+.cropper-hint {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.tkdt-unlock-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.tkdt-unlock-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary-600);
+}

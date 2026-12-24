@@ -1,0 +1,136 @@
+/* === HOÁ ĐƠN (BÁN RA & MUA VÀO) === */
+.hd-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.hd-kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hd-kpi-card.highlight {
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fbff 100%);
+  border-color: var(--primary-100);
+}
+
+.hd-kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.hd-kpi-val {
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+}
+
+.hd-kpi-card.highlight .hd-kpi-val {
+  color: var(--primary-700);
+}
+
+/* CỤM GIÁ TRỊ HOÁ ĐƠN TRONG FORM & TRANG CHI TIẾT */
+.hd-value-cluster {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fbff 100%);
+  border: 1px solid var(--primary-100);
+  margin-bottom: 16px;
+}
+
+.hd-value-cluster .cluster-title {
+  margin-bottom: 10px;
+}
+
+.hd-money-input-md {
+  height: 46px !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-700) !important;
+}
+
+.hd-detail-money-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fbff 100%);
+  border: 1px solid var(--primary-100);
+}
+
+.hd-detail-money-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hd-detail-money-item span {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.hd-detail-money-item strong {
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+}
+
+.hd-detail-money-item.primary strong {
+  color: var(--primary-700);
+}
+
+/* LAYOUT 50/50 TRANG CHI TIẾT HOÁ ĐƠN */
+.hd-detail-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.hd-hs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--primary-100);
+  background: var(--primary-50);
+  color: var(--primary-700);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.hd-hs-btn:hover {
+  background: var(--primary-100);
+  border-color: var(--primary-500);
+}
+
+@media (max-width: 1024px) {
+  .hd-detail-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .hd-kpi-strip,
+  .hd-detail-money-grid {
+    grid-template-columns: 1fr;
+  }
+}
